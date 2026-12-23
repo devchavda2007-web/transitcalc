@@ -2,9 +2,14 @@ package main
 
 import (
 	"fmt"
+	"bufio"
+	"os"
+	"strconv"
+	"strings"
 )
 
 func main() {
+	reader :=bufio.NewReader(os.Stdin)
 	for {
 		fmt.Println("==========TransitBus===========")
 		fmt.Println("1 for Admin")
@@ -13,9 +18,22 @@ func main() {
 		fmt.Println("4 for the users")
 		fmt.Println("0 for the exit")
 
-		var u int
 		fmt.Println("Enter Your Choice")
-		fmt.Scan(&u)
+		
+		input,err:=reader.ReadString('\n')
+
+		if err!=nil{
+			fmt.Println("Error reading input. Please try again.")
+			return
+		}
+
+		input = strings.TrimSpace(input)
+
+		u,err :=strconv.Atoi(input)
+		if err != nil {
+    		fmt.Println("Invalid input! Please enter a number.")
+    		continue
+		}
 
 		switch u {
 		case 1:
