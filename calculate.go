@@ -1,6 +1,6 @@
 package main
 
-import(
+import (
 	"fmt"
 	"errors"
 )
@@ -21,23 +21,4 @@ func calculate(a,b float64, op string)(float64, error){
 	}	
 	return 0, fmt.Errorf("unknown operator %q", op)
 	
-}
-func main() {
-	var c,d float64
-	var op string
-	fmt.Print("enter the first no")
-	fmt.Scan(&c)
-	fmt.Print("enter the second no")
-	fmt.Scan(&d)
-
-	fmt.Print("enter the sign")
-	fmt.Scan(&op)
-	result,err := calculate(c,d,op)
-	if err != nil {
-		fmt.Println("Erorr " ,err)
-		return
-	}
-
-
-	fmt.Println(result)
 }
